@@ -1,0 +1,20 @@
+file_name,type,subtype,difficulty,target_column,key_pattern,trap_points,source,rows,notes
+breast_cancer_raw.csv,2유형,raw,easy,target,분류 기본 흐름,없음,sklearn,569,30개 수치형 피처 / 이진분류(0/1)
+diabetes_raw.csv,2유형,raw,easy,target,회귀 기본 흐름,없음,sklearn,442,10개 수치형 피처 / 연속형 타깃
+t2_breast_cancer_dirty_v1.csv,2유형,dirty,mid,target,전처리+분류,"ID컬럼(sample_id), 컬럼명혼동(mean_rad/MeanTex), object타입숫자(mean area/mean concavity), 콤마문자열(mean area), 접미사문자열(mean concavity), 범주형생성(radius_group), 날짜혼재(measurement_date), 결측치",synthetic,569,breast_cancer_raw 기반 오염 데이터
+t2_diabetes_dirty_v1.csv,2유형,dirty,mid,target,전처리+회귀,"ID컬럼(patient_id), 컬럼명혼동(BMI/bloodPr), object타입숫자(age/s4), 접미사문자열(age), 콤마문자열(s4), 범주형생성(bmi_group), 날짜혼재(visit_date), 결측치",synthetic,442,diabetes_raw 기반 오염 데이터
+t1_missing_groupby_easy.csv,1유형,synthetic,easy,없음,결측치+groupby,"결측치(age 15개, purchase_amt 10개)",synthetic,200,결측치 제거/대체 후 region별 집계
+t1_outlier_filter_mid.csv,1유형,synthetic,mid,없음,이상치+필터링,"이상치(salary 극단값 3개), 음수값(years_exp 2개)",synthetic,150,IQR 이상치 제거 + 음수 필터링
+t1_groupby_sort_mid.csv,1유형,synthetic,mid,없음,groupby+정렬,total_price 불일치(20개 행 quantity*unit_price와 다름),synthetic,250,groupby 정렬 + 불일치 함정
+t3_ttest_independent_v1.csv,3유형,synthetic,easy,없음,독립표본 t-test,없음,synthetic,100,그룹A(평균65) vs 그룹B(평균72) → 귀무가설 기각
+t3_ttest_paired_v1.csv,3유형,synthetic,easy,없음,대응표본 t-test,없음,synthetic,50,before/after 평균 5점 상승 → 귀무가설 기각
+t3_chi_square_v1.csv,3유형,synthetic,easy,없음,카이제곱 독립성 검정,없음,synthetic,200,성별-선호도 연관성 → 귀무가설 기각
+t3_anova_v1.csv,3유형,synthetic,easy,없음,일원분산분석(ANOVA),없음,synthetic,120,그룹C만 평균 다름(58 vs 50) → 귀무가설 기각
+t3_ols_regression_v1.csv,3유형,synthetic,easy,없음,다중회귀분석(OLS),없음,synthetic,100,"y = 2.5*x1 - 1.3*x2 + 0.2*x3 + noise / x1,x2 유의 / x3 비유의"
+t3_logistic_v1.csv,3유형,synthetic,easy,없음,로지스틱회귀(Logit),없음,synthetic,150,"age,income → purchased 유의 / gender 비유의 / 오즈비·오분류표 연습"
+t3_correlation_v1.csv,3유형,synthetic,easy,없음,상관분석(pearsonr),없음,synthetic,80,study_hours↔exam_score 강한 양의 상관(r>0.7) / sleep_hours↔exam_score 약한 상관(|r|<0.3)
+t3_normality_nonparam_v1.csv,3유형,synthetic,easy,없음,정규성·등분산·비모수,없음,synthetic,100,그룹A 정규(shapiro p>0.05) / 그룹B 비정규(지수분포) → Mann-Whitney U 유의
+t1_quantile_standard_easy.csv,1유형,synthetic,easy,없음,사분위수+표준화+정규화,결측치(math_score 5개),synthetic,200,Q1/Q3/IQR 계산 + z-score + min-max 직접 계산
+t1_ratio_cumsum_mid.csv,1유형,synthetic,mid,없음,비율+누적합,returns>sales인 행 4개(비율 100% 초과),synthetic,180,반환율 계산 + 조건 필터 + 월별 누적합
+t1_pivot_merge_hard.csv,1유형,synthetic,hard,없음,피벗테이블+merge,서브 테이블에 없는 customer_id 5개(merge 시 NaN),synthetic,300,product×월별 피벗 + 고객 마스터 merge
+t1_pivot_merge_sub.csv,1유형,synthetic,hard,없음,merge용 고객 마스터,없음,synthetic,50,t1_pivot_merge_hard.csv와 쌍으로 사용
